@@ -1,0 +1,1575 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MY HEART | A World of Memories</title>
+
+<style>
+
+/* =========================
+   MAIN DESIGN
+========================= */
+
+:root {
+    --black: #050706;
+    --dark: #0b100d;
+    --gold: #d6ad55;
+    --lightgold: #f5d98b;
+    --emerald: #008f62;
+    --lightgreen: #00c889;
+    --white: #f5f5ef;
+    --gray: #b7beb9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+section {
+    padding: 110px 8%;
+    scroll-margin-top: 80px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 6%;
+    background: rgba(5,7,6,.97);
+    border-bottom: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--emerald);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: var(--lightgreen);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.gold-button {
+    background: linear-gradient(120deg, #a77b2b, #f5d98b);
+    color: #080a08;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 3px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.gold-button:hover {
+    box-shadow: 0 0 20px var(--gold);
+    transform: translateY(-3px);
+}
+
+.green-button {
+    background: var(--emerald);
+    color: white;
+    padding: 14px 25px;
+    border: 1px solid var(--lightgreen);
+    border-radius: 3px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.green-button:hover {
+    background: #00a875;
+    box-shadow: 0 0 20px var(--emerald);
+}
+
+/* =========================
+   WELCOME SCREEN
+========================= */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 50px 20px;
+
+    background:
+    radial-gradient(ellipse at center, #10251a 0%, #050706 65%);
+    border-bottom: 1px solid #604b22;
+}
+
+.hero-small {
+    color: var(--emerald);
+    letter-spacing: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: var(--gold);
+    font-size: clamp(42px, 8vw, 95px);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: var(--white);
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.9;
+    color: var(--gray);
+    margin-bottom: 35px;
+}
+
+.hero-line {
+    width: 130px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: var(--emerald);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.section-heading h2 {
+    color: var(--gold);
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+.section-heading p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro-section {
+    background: #090d0a;
+}
+
+.intro-box {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+    padding: 50px 35px;
+    border: 1px solid #6c5429;
+    background: linear-gradient(135deg, #111a13, #090b09);
+}
+
+.intro-box h3 {
+    color: var(--lightgold);
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.intro-box p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* =========================
+   FEATURED VIDEO
+========================= */
+
+.video-section {
+    background: #070a08;
+}
+
+.video-frame {
+    max-width: 1050px;
+    margin: auto;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    background: #101710;
+    box-shadow: 0 0 30px rgba(0,143,98,.15);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    background: black;
+}
+
+.video-caption {
+    text-align: center;
+    padding: 25px;
+}
+
+.video-caption h3 {
+    color: var(--gold);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.video-caption p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* =========================
+   FIVE VIDEO CHAPTERS
+========================= */
+
+.chapter-section {
+    background: #0c130e;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.chapter-card {
+    background: #080c09;
+    border: 1px solid #80642d;
+    padding: 30px 20px;
+    text-align: center;
+    transition: .25s;
+}
+
+.chapter-card:hover {
+    border-color: var(--lightgreen);
+    box-shadow: 0 0 20px rgba(0,200,137,.2);
+    transform: translateY(-5px);
+}
+
+.chapter-card .number {
+    font-size: 13px;
+    color: var(--emerald);
+    letter-spacing: 4px;
+    font-family: Arial, sans-serif;
+}
+
+.chapter-card h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin: 22px 0 15px;
+}
+
+.chapter-card p {
+    color: var(--gray);
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+.chapter-card button {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 18px;
+    transition: .2s;
+}
+
+.chapter-card button:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.gallery-section {
+    background: #050706;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.photo-card {
+    background: #101710;
+    border: 1px solid #80642e;
+    padding: 10px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.photo-card:hover {
+    border-color: var(--lightgreen);
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(0,200,137,.2);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-card h3 {
+    color: var(--gold);
+    padding: 18px 8px 8px;
+    font-size: 19px;
+}
+
+.photo-card p {
+    color: var(--gray);
+    padding: 0 8px 15px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* =========================
+   DAD SECTION
+========================= */
+
+.dad-section {
+    background: linear-gradient(120deg, #101b12, #080a08);
+}
+
+.feature-box {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 35px;
+    align-items: center;
+}
+
+.feature-box img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+}
+
+.feature-text h3 {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.feature-text p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   BROTHER SECTION
+========================= */
+
+.brother-section {
+    background: #080b09;
+}
+
+.brother-box {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+    border: 1px solid var(--emerald);
+    padding: 50px 30px;
+    background: #0e1710;
+}
+
+.brother-box h3 {
+    color: var(--lightgreen);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.brother-box p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* =========================
+   FAMILY VALUES
+========================= */
+
+.values-section {
+    background: #101710;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.value-card {
+    border: 1px solid #80642e;
+    background: #080c09;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.value-card .symbol {
+    color: var(--gold);
+    font-size: 35px;
+}
+
+.value-card h3 {
+    color: var(--lightgreen);
+    margin: 17px 0;
+}
+
+.value-card p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* =========================
+   MEMORY TIMELINE
+========================= */
+
+.timeline-section {
+    background: #060907;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid var(--gold);
+    text-align: left;
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #101710;
+    border: 1px solid #4e633f;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 25px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--lightgreen);
+    border: 2px solid var(--gold);
+}
+
+.timeline-item h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* =========================
+   LETTER SECTION
+========================= */
+
+.letter-section {
+    background: linear-gradient(120deg, #102015, #080a08);
+}
+
+.letter {
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 35px;
+    background: #090d0a;
+    border: 1px solid var(--gold);
+    text-align: center;
+}
+
+.letter h2 {
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: var(--gray);
+    line-height: 2.1;
+    font-size: 17px;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    background: #080b09;
+}
+
+.about-box {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-box h3 {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about-box p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* =========================
+   PHOTO LIGHTBOX
+========================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: rgba(0,0,0,.97);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 75vh;
+    border: 3px solid var(--gold);
+}
+
+.lightbox p {
+    color: var(--lightgold);
+    margin-top: 20px;
+    text-align: center;
+}
+
+.lightbox button {
+    margin-top: 20px;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 2000;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--emerald);
+    color: white;
+    font-size: 22px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #030504;
+    border-top: 1px solid var(--gold);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.footer-green {
+    color: var(--lightgreen);
+    margin-top: 20px;
+}
+
+/* =========================
+   MOBILE DESIGN
+========================= */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 90px 6%;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .photo-card img {
+        height: 240px;
+    }
+
+    .feature-text {
+        text-align: center;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        MY <span>HEART</span> ♡
+    </div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#intro">INTRODUCTION</a>
+        <a href="#film">MY VIDEO</a>
+        <a href="#chapters">CHAPTERS</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#dad">DAD</a>
+        <a href="#brother">BROTHER</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+
+</header>
+
+<!-- WELCOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-small">
+        A COLLECTION OF LOVE AND MEMORIES
+    </div>
+
+    <h1>MY HEART</h1>
+
+    <div class="hero-line"></div>
+
+    <h2>MY WORLD WITH DAD AND BRO</h2>
+
+    <p>
+        Some moments become memories.
+        Some people become our entire world.
+        This is a special place dedicated to the people,
+        experiences and memories that mean everything.
+    </p>
+
+    <button class="gold-button" onclick="enterWebsite()">
+        ENTER MY WORLD →
+    </button>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro-section" id="intro">
+
+    <div class="section-heading">
+        <span>THE STORY BEGINS HERE</span>
+        <h2>WELCOME TO MY WORLD</h2>
+        <div class="gold-line"></div>
+        <p>A digital collection of special moments.</p>
+    </div>
+
+    <div class="intro-box">
+
+        <h3>More Than Just Pictures ❤️</h3>
+
+        <p>
+            This website is not just a collection of photographs
+            and videos. It is a place where special moments
+            are brought together.
+
+            Every picture carries a memory.
+            Every video captures a moment.
+            Every chapter represents a part of our story.
+
+            Family is the foundation of countless beautiful
+            memories, and this website celebrates those memories.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MAIN VIDEO -->
+
+<section class="video-section" id="film">
+
+    <div class="section-heading">
+        <span>THE MAIN FEATURE</span>
+        <h2>OUR FAMILY FILM</h2>
+        <div class="gold-line"></div>
+        <p>One video. One story. A lifetime of memories.</p>
+    </div>
+
+    <div class="video-frame">
+
+        <video id="mainVideo" controls playsinline preload="metadata">
+            <source src="MY VIDEO.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+
+        <div class="video-caption">
+
+            <h3>FOREVER IN MY HEART</h3>
+
+            <p>
+                Watch the complete family film here,
+                or choose one of the five chapters below.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VIDEO CHAPTERS -->
+
+<section class="chapter-section" id="chapters">
+
+    <div class="section-heading">
+
+        <span>FIVE CHAPTERS</span>
+
+        <h2>THE FAMILY CHRONICLES</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Select any chapter to watch that particular
+            section of the original video.
+        </p>
+
+    </div>
+
+    <div class="chapter-grid">
+
+        <div class="chapter-card">
+
+            <div class="number">CHAPTER 01</div>
+
+            <h3>THE BEGINNING</h3>
+
+            <p>
+                Every beautiful story has a beginning.
+                This is where our memories start.
+            </p>
+
+            <button onclick="playPart(1)">▶ WATCH PART 1</button>
+
+        </div>
+
+        <div class="chapter-card">
+
+            <div class="number">CHAPTER 02</div>
+
+            <h3>MY FIRST HERO</h3>
+
+            <p>
+                A special tribute to the person
+                who inspires me every day.
+            </p>
+
+            <button onclick="playPart(2)">▶ WATCH PART 2</button>
+
+        </div>
+
+        <div class="chapter-card">
+
+            <div class="number">CHAPTER 03</div>
+
+            <h3>PARTNER IN CRIME</h3>
+
+            <p>
+                Brotherhood, fun and moments
+                that make life memorable.
+            </p>
+
+            <button onclick="playPart(3)">▶ WATCH PART 3</button>
+
+        </div>
+
+        <div class="chapter-card">
+
+            <div class="number">CHAPTER 04</div>
+
+            <h3>THE RIDES</h3>
+
+            <p>
+                Special rides, adventures
+                and unforgettable experiences.
+            </p>
+
+            <button onclick="playPart(4)">▶ WATCH PART 4</button>
+
+        </div>
+
+        <div class="chapter-card">
+
+            <div class="number">CHAPTER 05</div>
+
+            <h3>FOREVER MY WORLD</h3>
+
+            <p>
+                The final chapter.
+                But the memories never end.
+            </p>
+
+            <button onclick="playPart(5)">▶ WATCH PART 5</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="section-heading">
+
+        <span>THE MEMORY COLLECTION</span>
+
+        <h2>OUR BEAUTIFUL MOMENTS</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Click any photograph to view it in a larger size
+            and listen to the background music.
+        </p>
+
+    </div>
+
+    <div class="gallery">
+
+        <div class="photo-card"
+             onclick="openPhoto('PRIME.jpg','A SPECIAL MEMORY')">
+
+            <img src="PRIME.jpg" alt="Special memory">
+
+            <h3>A SPECIAL MEMORY</h3>
+
+            <p>A moment worth remembering.</p>
+
+        </div>
+
+        <div class="photo-card"
+             onclick="openPhoto('ME WITH DAD 1.jpg','WITH MY DAD')">
+
+            <img src="ME WITH DAD 1.jpg" alt="With Dad">
+
+            <h3>WITH MY DAD</h3>
+
+            <p>One of my favourite memories.</p>
+
+        </div>
+
+        <div class="photo-card"
+             onclick="openPhoto('ME WITH DAD 2.jpg','PRECIOUS MOMENTS')">
+
+            <img src="ME WITH DAD 2.jpg" alt="With Dad">
+
+            <h3>PRECIOUS MOMENTS</h3>
+
+            <p>Moments to cherish forever.</p>
+
+        </div>
+
+        <div class="photo-card"
+             onclick="openPhoto('HIS FAV BIKE.jpg','HIS FAVOURITE BIKE')">
+
+            <img src="HIS FAV BIKE.jpg" alt="Favourite bike">
+
+            <h3>HIS FAVOURITE BIKE</h3>
+
+            <p>A special passion and memory.</p>
+
+        </div>
+
+        <div class="photo-card"
+             onclick="openPhoto('AT HIS OBSSESION.jpg','A PASSIONATE MOMENT')">
+
+            <img src="AT HIS OBSSESION.jpg" alt="Special moment">
+
+            <h3>A PASSIONATE MOMENT</h3>
+
+            <p>A memory connected to his interests.</p>
+
+        </div>
+
+        <div class="photo-card"
+             onclick="openPhoto('WITH BRO.jpg','BROTHERHOOD')">
+
+            <img src="WITH BRO.jpg" alt="With brother">
+
+            <h3>BROTHERHOOD</h3>
+
+            <p>Another chapter of our story.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DAD -->
+
+<section class="dad-section" id="dad">
+
+    <div class="section-heading">
+
+        <span>A SPECIAL DEDICATION</span>
+
+        <h2>MY FIRST HERO</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="feature-box">
+
+        <img src="ME WITH DAD 1.jpg"
+             alt="A memory with Dad"
+             onclick="openPhoto('ME WITH DAD 1.jpg','MY FIRST HERO')">
+
+        <div class="feature-text">
+
+            <h3>DEDICATED TO DAD 👑</h3>
+
+            <p>
+                A father is a guide, a supporter and a source
+                of inspiration.
+
+                There are countless lessons that come through
+                everyday moments, conversations and experiences.
+            </p>
+
+            <p>
+                This section is dedicated to the memories,
+                encouragement and special moments that make
+                our relationship meaningful.
+            </p>
+
+            <p style="color:#d6ad55;">
+                Thank you for being an important part of my world.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BROTHER -->
+
+<section class="brother-section" id="brother">
+
+    <div class="section-heading">
+
+        <span>THE BROTHERHOOD CHAPTER</span>
+
+        <h2>PARTNER IN CRIME</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="brother-box">
+
+        <h3>MY BROTHER ❤️</h3>
+
+        <p>
+            A brother is a friend who shares a lifetime
+            of memories.
+
+            From fun moments to everyday conversations,
+            brotherhood makes ordinary days special.
+
+            This space celebrates all those unforgettable
+            experiences, laughter and memories.
+
+            Different personalities, countless moments,
+            one special bond.
+        </p>
+
+        <br>
+
+        <button class="green-button"
+                onclick="openPhoto('WITH BRO.jpg','BROTHERHOOD')">
+
+            VIEW OUR PHOTO
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FAMILY VALUES -->
+
+<section class="values-section">
+
+    <div class="section-heading">
+
+        <span>WHAT MATTERS MOST</span>
+
+        <h2>THE VALUES OF FAMILY</h2>
+
+        <div class="gold-line"></div>
+
+        <p>The things that make our memories meaningful.</p>
+
+    </div>
+
+    <div class="values-grid">
+
+        <div class="value-card">
+            <div class="symbol">♡</div>
+            <h3>LOVE</h3>
+            <p>The foundation of every special relationship.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="symbol">✦</div>
+            <h3>RESPECT</h3>
+            <p>Understanding and valuing one another.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="symbol">♧</div>
+            <h3>TOGETHERNESS</h3>
+            <p>Sharing experiences and creating memories.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="symbol">♛</div>
+            <h3>SUPPORT</h3>
+            <p>Standing together through every experience.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMORY TIMELINE -->
+
+<section class="timeline-section">
+
+    <div class="section-heading">
+
+        <span>OUR JOURNEY</span>
+
+        <h2>A COLLECTION OF MOMENTS</h2>
+
+        <div class="gold-line"></div>
+
+        <p>Every chapter has something worth remembering.</p>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>THE BEGINNING</h3>
+
+            <p>
+                The beginning of a collection of special
+                family memories.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>THE SPECIAL MOMENTS</h3>
+
+            <p>
+                Photographs, experiences and moments
+                that deserve a place in our story.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>THE ADVENTURES</h3>
+
+            <p>
+                New experiences, interests and memories
+                shared together.
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>FOREVER IN MY HEART</h3>
+
+            <p>
+                The memories continue, and every new day
+                brings another chapter.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section">
+
+    <div class="letter">
+
+        <h2>A LITTLE MESSAGE ❤️</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            To the people who make my world special:
+
+            <br><br>
+
+            Life is made of moments.
+            Some are big, some are small,
+            but the memories we create together
+            are what make them meaningful.
+
+            <br><br>
+
+            This website is my little way of bringing
+            those memories together in one place.
+
+            <br><br>
+
+            No matter how much time passes,
+            these moments will always have
+            a special place in my heart.
+
+            <br><br>
+
+            With love, always.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+
+        <span>THE STORY BEHIND THIS WEBSITE</span>
+
+        <h2>ABOUT MY HEART</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="about-box">
+
+        <h3>One Website. Countless Memories.</h3>
+
+        <p>
+            MY HEART is a personal family-memory website
+            created to collect photographs, videos,
+            special moments and meaningful messages.
+
+            <br><br>
+
+            The black background represents elegance.
+            Gold represents the value of memories.
+            Emerald green represents growth and life.
+
+            <br><br>
+
+            Every section has a purpose:
+            to celebrate family, remember special experiences
+            and preserve moments that matter.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PHOTO POPUP -->
+
+<div class="lightbox" id="lightbox"
+     onclick="closePhoto()">
+
+    <img id="largePhoto" src="" alt="Large memory">
+
+    <p id="photoCaption"></p>
+
+    <button class="gold-button"
+            onclick="closePhoto()">
+
+        CLOSE PHOTO
+
+    </button>
+
+</div>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+    <source src="BGM.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()">
+
+    ♫
+
+</button>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>MY HEART</h2>
+
+    <p>
+        A world of family, memories and love.
+    </p>
+
+    <p class="footer-green">
+        CREATED WITH LOVE ♡
+    </p>
+
+    <br>
+
+    <p>© 2026 MY HEART | ALL MEMORIES MATTER</p>
+
+</footer>
+
+<script>
+
+/* =========================
+   MAIN ELEMENTS
+========================= */
+
+const video = document.getElementById("mainVideo");
+const music = document.getElementById("bgMusic");
+
+let currentPart = null;
+let musicWasPlaying = false;
+let videoWasPlaying = false;
+
+/* =========================
+   ENTER WEBSITE
+   VIDEO AUTOPLAYS AFTER CLICK
+========================= */
+
+function enterWebsite() {
+
+    video.play().catch(() => {
+        console.log("Press play to start the video.");
+    });
+
+    document.getElementById("intro")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+/* =========================
+   FIVE VIDEO PARTS
+========================= */
+
+const parts = {
+
+    1: {
+        start: 0,
+        end: 64.143,
+        title: "THE BEGINNING"
+    },
+
+    2: {
+        start: 64.143,
+        end: 128.286,
+        title: "MY FIRST HERO"
+    },
+
+    3: {
+        start: 128.286,
+        end: 192.428,
+        title: "PARTNER IN CRIME"
+    },
+
+    4: {
+        start: 192.428,
+        end: 256.571,
+        title: "THE RIDES"
+    },
+
+    5: {
+        start: 256.571,
+        end: 320.714,
+        title: "FOREVER MY WORLD"
+    }
+
+};
+
+function playPart(number) {
+
+    currentPart = parts[number];
+
+    video.pause();
+
+    if (video.currentSrc === "" ||
+        !video.currentSrc.includes("MY%20VIDEO.mp4")) {
+
+        video.src = "MY VIDEO.mp4";
+        video.load();
+
+    }
+
+    function startChapter() {
+
+        video.currentTime = currentPart.start;
+
+        video.play().catch(() => {
+            console.log("Press play to watch this chapter.");
+        });
+
+    }
+
+    if (video.readyState >= 1) {
+
+        startChapter();
+
+    } else {
+
+        video.addEventListener(
+            "loadedmetadata",
+            startChapter,
+            { once: true }
+        );
+
+    }
+
+    document.getElementById("film")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+video.addEventListener("timeupdate", function() {
+
+    if (currentPart &&
+        video.currentTime >= currentPart.end) {
+
+        video.pause();
+
+        video.currentTime = currentPart.end;
+
+        currentPart = null;
+
+    }
+
+});
+
+/* =========================
+   PHOTO CLICK
+   OPEN PHOTO + START BGM
+========================= */
+
+function openPhoto(src, caption) {
+
+    videoWasPlaying = !video.paused;
+
+    if (videoWasPlaying) {
+        video.pause();
+    }
+
+    music.play().catch(() => {
+        console.log("Press the music button to start music.");
+    });
+
+    document.getElementById("largePhoto").src = src;
+
+    document.getElementById("photoCaption").innerText = caption;
+
+    document.getElementById("lightbox")
+        .classList.add("active");
+
+}
+
+/* =========================
+   CLOSE PHOTO
+========================= */
+
+function closePhoto() {
+
+    document.getElementById("lightbox")
+        .classList.remove("active");
+
+    if (videoWasPlaying) {
+        video.play().catch(() => {});
+    }
+
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().catch(() => {});
+
+    } else {
+
+        music.pause();
+
+    }
+
+}
+
+/* =========================
+   ESCAPE KEY
+========================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
